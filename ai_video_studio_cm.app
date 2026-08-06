@@ -13,6 +13,9 @@
   "extension" : {
     "design" : {
       "childModels" : [ {
+        "key" : "test",
+        "type" : "form"
+      }, {
         "key" : "production",
         "type" : "dataObject"
       }, {
