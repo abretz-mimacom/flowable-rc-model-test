@@ -1,0 +1,86 @@
+{
+  "fieldMappings" : [ {
+    "name" : "productionId",
+    "label" : "Production",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : true,
+    "searchable" : false
+  }, {
+    "name" : "title",
+    "label" : "Title",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "sequenceNo",
+    "label" : "Sequence No",
+    "type" : "INT",
+    "defaultValue" : "",
+    "description" : "Episode/part ordering within a series",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "content",
+    "label" : "Content",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "sceneCount",
+    "label" : "Scene Count",
+    "type" : "INT",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "version",
+    "label" : "Version",
+    "type" : "INT",
+    "defaultValue" : "1",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "status",
+    "label" : "Status",
+    "type" : "STRING",
+    "defaultValue" : "draft",
+    "description" : "draft | reviewed | final",
+    "lookupId" : false,
+    "searchable" : false
+  } ],
+  "dataObjectType" : "serviceRegistryDataObject",
+  "sourceId" : "flowableServiceRegistryDataSource",
+  "referencedServiceDefinitionModelKey" : "production_script",
+  "subType" : null,
+  "definitionIdentityLinks" : {
+    "queryInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "createInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "deleteInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "updateInstances" : {
+      "groups" : [ "flowableUser" ]
+    }
+  },
+  "instanceIdentityLinks" : [ {
+    "type" : "owner",
+    "groups" : [ "flowableUser" ]
+  }, {
+    "type" : "watcher",
+    "groups" : [ "flowableUser" ]
+  } ],
+  "name" : "Script",
+  "key" : "script"
+}

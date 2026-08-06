@@ -1,0 +1,78 @@
+{
+  "fieldMappings" : [ {
+    "name" : "name",
+    "label" : "Name",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : true,
+    "searchable" : false
+  }, {
+    "name" : "description",
+    "label" : "Description",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "universe",
+    "label" : "Universe / Canon",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "visualStyle",
+    "label" : "Visual Style",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "tone",
+    "label" : "Tone",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "styleReferenceUri",
+    "label" : "Style Reference URI",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "Content Storage reference for style/reference assets",
+    "lookupId" : false,
+    "searchable" : false
+  } ],
+  "dataObjectType" : "serviceRegistryDataObject",
+  "sourceId" : "flowableServiceRegistryDataSource",
+  "referencedServiceDefinitionModelKey" : "virtual_ip",
+  "subType" : null,
+  "definitionIdentityLinks" : {
+    "queryInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "createInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "deleteInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "updateInstances" : {
+      "groups" : [ "flowableUser" ]
+    }
+  },
+  "instanceIdentityLinks" : [ {
+    "type" : "owner",
+    "groups" : [ "flowableUser" ]
+  }, {
+    "type" : "watcher",
+    "groups" : [ "flowableUser" ]
+  } ],
+  "name" : "Virtual IP",
+  "key" : "virtualIp"
+}

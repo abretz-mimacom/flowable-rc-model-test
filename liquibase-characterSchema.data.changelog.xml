@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.0.xsd" logicalFilePath="characterSchema">
+    <!--Design Name: Character Schema-->
+    <property name="datetime.type" value="datetime2" dbms="mssql"/>
+    <property name="datetime.type" value="datetime"/>
+    <property name="varchar.type" value="nvarchar" dbms="mssql"/>
+    <property name="varchar.type" value="varchar"/>
+    <property name="serviceDefinitionReferences" value="character"/>
+
+    <changeSet id="1" author="flowable">
+        <createTable tableName="character">
+            <column name="id" type="${varchar.type}(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="production_id" type="${varchar.type}(255)"/>
+            <column name="role" type="${varchar.type}(255)"/>
+            <column name="persona" type="${varchar.type}(255)"/>
+            <column name="appearance" type="${varchar.type}(255)"/>
+            <column name="voice_profile" type="${varchar.type}(255)"/>
+            <column name="asset_bundle_uri" type="${varchar.type}(255)"/>
+            <column name="persona_enhanced" type="bool"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

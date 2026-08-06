@@ -1,0 +1,47 @@
+{
+  "types" : {
+    "VirtualIp" : {
+      "label" : "Virtual IP",
+      "type" : "object",
+      "properties" : {
+        "name" : {
+          "label" : "Name",
+          "type" : "string",
+          "index" : 0
+        },
+        "universe" : {
+          "label" : "Universe / Canon",
+          "type" : "string",
+          "index" : 1
+        },
+        "visualStyle" : {
+          "label" : "Visual Style",
+          "type" : "string",
+          "index" : 2
+        },
+        "tone" : {
+          "label" : "Tone",
+          "type" : "string",
+          "index" : 3
+        },
+        "styleReferenceUri" : {
+          "label" : "Style Reference URI",
+          "type" : "string",
+          "index" : 4
+        }
+      }
+    },
+    "ProductionType" : {
+      "label" : "Production Type",
+      "type" : "string",
+      "index" : 1
+    },
+    "StoryFormat" : {
+      "label" : "Story Format",
+      "type" : "string",
+      "index" : 2
+    }
+  },
+  "name" : "AI Video Studio Types",
+  "key" : "avsTypes"
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.0.xsd" logicalFilePath="productionSchema">
+    <!--Design Name: Production Schema-->
+    <property name="datetime.type" value="datetime2" dbms="mssql"/>
+    <property name="datetime.type" value="datetime"/>
+    <property name="varchar.type" value="nvarchar" dbms="mssql"/>
+    <property name="varchar.type" value="varchar"/>
+    <property name="serviceDefinitionReferences" value="production"/>
+
+    <changeSet id="1" author="flowable">
+        <createTable tableName="production">
+            <column name="id" type="${varchar.type}(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="production_type" type="${varchar.type}(255)"/>
+            <column name="logline" type="${varchar.type}(255)"/>
+            <column name="story_format" type="${varchar.type}(255)"/>
+            <column name="status" type="${varchar.type}(255)"/>
+            <column name="virtual_ip_id" type="${varchar.type}(255)"/>
+            <column name="target_clip_count" type="integer"/>
+            <column name="final_output_uri" type="${varchar.type}(255)"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

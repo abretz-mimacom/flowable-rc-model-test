@@ -1,0 +1,78 @@
+{
+  "fieldMappings" : [ {
+    "name" : "productionId",
+    "label" : "Production",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : true,
+    "searchable" : false
+  }, {
+    "name" : "synopsis",
+    "label" : "Synopsis",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "outline",
+    "label" : "Outline",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "Beat/act structure",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "themes",
+    "label" : "Themes",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "version",
+    "label" : "Version",
+    "type" : "INT",
+    "defaultValue" : "1",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "approved",
+    "label" : "Approved",
+    "type" : "BOOLEAN",
+    "defaultValue" : "false",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  } ],
+  "dataObjectType" : "serviceRegistryDataObject",
+  "sourceId" : "flowableServiceRegistryDataSource",
+  "referencedServiceDefinitionModelKey" : "production_plot",
+  "subType" : null,
+  "definitionIdentityLinks" : {
+    "queryInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "createInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "deleteInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "updateInstances" : {
+      "groups" : [ "flowableUser" ]
+    }
+  },
+  "instanceIdentityLinks" : [ {
+    "type" : "owner",
+    "groups" : [ "flowableUser" ]
+  }, {
+    "type" : "watcher",
+    "groups" : [ "flowableUser" ]
+  } ],
+  "name" : "Plot",
+  "key" : "plot"
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.0.xsd" logicalFilePath="plotSchema">
+    <!--Design Name: Plot Schema-->
+    <property name="datetime.type" value="datetime2" dbms="mssql"/>
+    <property name="datetime.type" value="datetime"/>
+    <property name="varchar.type" value="nvarchar" dbms="mssql"/>
+    <property name="varchar.type" value="varchar"/>
+    <property name="serviceDefinitionReferences" value="production_plot"/>
+
+    <changeSet id="1" author="flowable">
+        <createTable tableName="production_plot">
+            <column name="id" type="${varchar.type}(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="synopsis" type="${varchar.type}(255)"/>
+            <column name="outline" type="${varchar.type}(255)"/>
+            <column name="themes" type="${varchar.type}(255)"/>
+            <column name="version" type="integer"/>
+            <column name="approved" type="bool"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

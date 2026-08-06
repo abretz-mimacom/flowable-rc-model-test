@@ -1,0 +1,94 @@
+{
+  "fieldMappings" : [ {
+    "name" : "title",
+    "label" : "Title",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : true,
+    "searchable" : false
+  }, {
+    "name" : "productionType",
+    "label" : "Production Type",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "movie | series | documentary | vlog",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "logline",
+    "label" : "Logline",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "storyFormat",
+    "label" : "Story Format",
+    "type" : "STRING",
+    "defaultValue" : "short_drama",
+    "description" : "short_drama | tv_series | film",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "status",
+    "label" : "Status",
+    "type" : "STRING",
+    "defaultValue" : "draft",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "virtualIpId",
+    "label" : "Virtual IP",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "Reference to the governing Virtual IP",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "targetClipCount",
+    "label" : "Target Clip Count",
+    "type" : "INT",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  }, {
+    "name" : "finalOutputUri",
+    "label" : "Final Output URI",
+    "type" : "STRING",
+    "defaultValue" : "",
+    "description" : "",
+    "lookupId" : false,
+    "searchable" : false
+  } ],
+  "dataObjectType" : "serviceRegistryDataObject",
+  "sourceId" : "flowableServiceRegistryDataSource",
+  "referencedServiceDefinitionModelKey" : "production",
+  "subType" : null,
+  "definitionIdentityLinks" : {
+    "queryInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "createInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "deleteInstances" : {
+      "groups" : [ "flowableUser" ]
+    },
+    "updateInstances" : {
+      "groups" : [ "flowableUser" ]
+    }
+  },
+  "instanceIdentityLinks" : [ {
+    "type" : "owner",
+    "groups" : [ "flowableUser" ]
+  }, {
+    "type" : "watcher",
+    "groups" : [ "flowableUser" ]
+  } ],
+  "name" : "Production",
+  "key" : "production"
+}

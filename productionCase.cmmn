@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:flowable="http://flowable.org/cmmn" xmlns:cmmndi="http://www.omg.org/spec/CMMN/20151109/CMMNDI" xmlns:dc="http://www.omg.org/spec/CMMN/20151109/DC" xmlns:di="http://www.omg.org/spec/CMMN/20151109/DI" xmlns:design="http://flowable.org/design" targetNamespace="http://flowable.org/cmmn" design:palette="flowable-work-case-palette">
+  <case id="productionCase" name="Production Case" flowable:initiatorVariableName="initiator">
+    <casePlanModel id="onecaseplanmodel1" name="Case plan model" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:default-menu-navigation-size><![CDATA[expanded]]></flowable:default-menu-navigation-size>
+        <flowable:work-form-field-validation><![CDATA[false]]></flowable:work-form-field-validation>
+        <design:stencilid><![CDATA[CasePlanModel]]></design:stencilid>
+      </extensionElements>
+      <planItem id="planItemstage_production" name="Production / Assembly" definitionRef="stage_production">
+        <entryCriterion id="s_cast_prod_entryCriterion" sentryRef="sentrys_cast_prod_entryCriterion"></entryCriterion>
+      </planItem>
+      <planItem id="planItemstage_cast" name="Cast &amp; Characters" definitionRef="stage_cast">
+        <entryCriterion id="EntryCriterion_5" sentryRef="sentryEntryCriterion_5"></entryCriterion>
+      </planItem>
+      <planItem id="planItemstage_concept" name="Concept &amp; Plot" definitionRef="stage_concept"></planItem>
+      <planItem id="planItemstage_script" name="Script" definitionRef="stage_script">
+        <entryCriterion id="s_concept_script_entryCriterion" sentryRef="sentrys_concept_script_entryCriterion"></entryCriterion>
+      </planItem>
+      <planItem id="planItemms_plot_ready" name="Plot Ready" definitionRef="ms_plot_ready">
+        <entryCriterion id="s_concept_plotms_entryCriterion" sentryRef="sentrys_concept_plotms_entryCriterion"></entryCriterion>
+      </planItem>
+      <planItem id="planItemms_production_complete" name="Production Complete" definitionRef="ms_production_complete">
+        <entryCriterion id="s_review_ms_entryCriterion" sentryRef="sentrys_review_ms_entryCriterion"></entryCriterion>
+      </planItem>
+      <planItem id="planItemms_cast_ready" name="Cast Ready" definitionRef="ms_cast_ready">
+        <entryCriterion id="s_cast_ms_entryCriterion" sentryRef="sentrys_cast_ms_entryCriterion"></entryCriterion>
+      </planItem>
+      <planItem id="planItemms_script_drafted" name="Script Drafted" definitionRef="ms_script_drafted">
+        <entryCriterion id="s_script_ms_entryCriterion" sentryRef="sentrys_script_ms_entryCriterion"></entryCriterion>
+      </planItem>
+      <planItem id="planItemtask_review_production" name="Review Final Production" definitionRef="task_review_production">
+        <entryCriterion id="EntryCriterion_4" sentryRef="sentryEntryCriterion_4"></entryCriterion>
+      </planItem>
+      <sentry id="sentrys_cast_prod_entryCriterion">
+        <extensionElements>
+          <design:stencilid><![CDATA[EntryCriterion]]></design:stencilid>
+        </extensionElements>
+        <planItemOnPart id="sentryOnParts_cast_prod_entryCriterion" sourceRef="planItemms_script_drafted">
+          <standardEvent>occur</standardEvent>
+        </planItemOnPart>
+      </sentry>
+      <sentry id="sentryEntryCriterion_5">
+        <extensionElements>
+          <design:stencilid><![CDATA[EntryCriterion]]></design:stencilid>
+        </extensionElements>
+        <planItemOnPart id="sentryOnPartEntryCriterion_5" sourceRef="planItemms_plot_ready">
+          <standardEvent>occur</standardEvent>
+        </planItemOnPart>
+      </sentry>
+      <sentry id="sentrys_concept_script_entryCriterion">
+        <extensionElements>
+          <design:stencilid><![CDATA[EntryCriterion]]></design:stencilid>
+        </extensionElements>
+        <planItemOnPart id="sentryOnParts_concept_script_entryCriterion" sourceRef="planItemms_cast_ready">
+          <standardEvent>occur</standardEvent>
+        </planItemOnPart>
+      </sentry>
+      <sentry id="sentrys_concept_plotms_entryCriterion">
+        <extensionElements>
+          <design:stencilid><![CDATA[EntryCriterion]]></design:stencilid>
+        </extensionElements>
+        <planItemOnPart id="sentryOnParts_concept_plotms_entryCriterion" sourceRef="planItemstage_concept">
+          <standardEvent>complete</standardEvent>
+        </planItemOnPart>
+      </sentry>
+      <sentry id="sentrys_review_ms_entryCriterion">
+        <extensionElements>
+          <design:stencilid><![CDATA[EntryCriterion]]></design:stencilid>
+        </extensionElements>
+        <planItemOnPart id="sentryOnParts_review_ms_entryCriterion" sourceRef="planItemstage_production">
+          <standardEvent>complete</standardEvent>
+        </planItemOnPart>
+      </sentry>
+      <sentry id="sentrys_cast_ms_entryCriterion">
+        <extensionElements>
+          <design:stencilid><![CDATA[EntryCriterion]]></design:stencilid>
+        </extensionElements>
+        <planItemOnPart id="sentryOnParts_cast_ms_entryCriterion" sourceRef="planItemstage_cast">
+          <standardEvent>complete</standardEvent>
+        </planItemOnPart>
+      </sentry>
+      <sentry id="sentrys_script_ms_entryCriterion">
+        <extensionElements>
+          <design:stencilid><![CDATA[EntryCriterion]]></design:stencilid>
+        </extensionElements>
+        <planItemOnPart id="sentryOnParts_script_ms_entryCriterion" sourceRef="planItemstage_script">
+          <standardEvent>complete</standardEvent>
+        </planItemOnPart>
+      </sentry>
+      <sentry id="sentryEntryCriterion_4">
+        <extensionElements>
+          <design:stencilid><![CDATA[EntryCriterion]]></design:stencilid>
+        </extensionElements>
+        <planItemOnPart id="sentryOnPartEntryCriterion_4" sourceRef="planItemms_production_complete">
+          <standardEvent>occur</standardEvent>
+        </planItemOnPart>
+      </sentry>
+      <stage id="stage_production" name="Production / Assembly" flowable:displayOrder="4">
+        <extensionElements>
+          <design:stencilid><![CDATA[ExpandedStage]]></design:stencilid>
+        </extensionElements>
+        <planItem id="planItemtask_stitch" name="Stitch Clips into Production" definitionRef="task_stitch"></planItem>
+        <planItem id="planItemtask_generate_clips" name="Generate ~5s Video Clips" definitionRef="task_generate_clips"></planItem>
+        <task id="task_stitch" name="Stitch Clips into Production" flowable:type="java" flowable:expression="${ true }">
+          <extensionElements>
+            <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+            <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+          </extensionElements>
+        </task>
+        <task id="task_generate_clips" name="Generate ~5s Video Clips" flowable:type="java" flowable:expression="${ true }">
+          <extensionElements>
+            <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+            <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+          </extensionElements>
+        </task>
+      </stage>
+      <stage id="stage_cast" name="Cast &amp; Characters" flowable:displayOrder="2">
+        <extensionElements>
+          <design:stencilid><![CDATA[ExpandedStage]]></design:stencilid>
+        </extensionElements>
+        <planItem id="planItemtask_enhance_character" name="Enhance Character Persona &amp; Assets" definitionRef="task_enhance_character"></planItem>
+        <planItem id="planItemtask_add_character" name="Add Character to Production" definitionRef="task_add_character"></planItem>
+        <humanTask id="task_enhance_character" name="Enhance Character Persona &amp; Assets" flowable:assignee="${ initiator }" flowable:formFieldValidation="false" flowable:priority="50">
+          <extensionElements>
+            <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+            <design:stencilid><![CDATA[HumanTask]]></design:stencilid>
+            <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+          </extensionElements>
+        </humanTask>
+        <humanTask id="task_add_character" name="Add Character to Production" flowable:assignee="${ initiator }" flowable:formFieldValidation="false" flowable:priority="50">
+          <extensionElements>
+            <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+            <design:stencilid><![CDATA[HumanTask]]></design:stencilid>
+            <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+          </extensionElements>
+        </humanTask>
+      </stage>
+      <stage id="stage_concept" name="Concept &amp; Plot" flowable:displayOrder="1">
+        <extensionElements>
+          <design:stencilid><![CDATA[ExpandedStage]]></design:stencilid>
+        </extensionElements>
+        <planItem id="planItemtask_plot" name="Create / Enhance General Plot" definitionRef="task_plot"></planItem>
+        <humanTask id="task_plot" name="Create / Enhance General Plot" flowable:assignee="${ initiator }" flowable:formFieldValidation="false" flowable:priority="100">
+          <extensionElements>
+            <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+            <design:stencilid><![CDATA[HumanTask]]></design:stencilid>
+            <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+          </extensionElements>
+        </humanTask>
+      </stage>
+      <stage id="stage_script" name="Script" flowable:displayOrder="3">
+        <extensionElements>
+          <design:stencilid><![CDATA[ExpandedStage]]></design:stencilid>
+        </extensionElements>
+        <planItem id="planItemtask_script" name="Draft Script(s)" definitionRef="task_script"></planItem>
+        <humanTask id="task_script" name="Draft Script(s)" flowable:assignee="${ initiator }" flowable:formFieldValidation="false">
+          <extensionElements>
+            <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+            <design:stencilid><![CDATA[HumanTask]]></design:stencilid>
+            <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+          </extensionElements>
+        </humanTask>
+      </stage>
+      <milestone id="ms_plot_ready" name="Plot Ready" flowable:includeInStageOverview="false" flowable:milestoneVariable="Plot Ready">
+        <extensionElements>
+          <design:stencilid><![CDATA[Milestone]]></design:stencilid>
+          <design:statevisible><![CDATA[false]]></design:statevisible>
+        </extensionElements>
+      </milestone>
+      <milestone id="ms_production_complete" name="Production Complete" flowable:includeInStageOverview="false" flowable:milestoneVariable="Production Complete">
+        <extensionElements>
+          <design:stencilid><![CDATA[Milestone]]></design:stencilid>
+          <design:statevisible><![CDATA[false]]></design:statevisible>
+        </extensionElements>
+      </milestone>
+      <milestone id="ms_cast_ready" name="Cast Ready" flowable:includeInStageOverview="false" flowable:milestoneVariable="Cast Ready">
+        <extensionElements>
+          <design:stencilid><![CDATA[Milestone]]></design:stencilid>
+          <design:statevisible><![CDATA[false]]></design:statevisible>
+        </extensionElements>
+      </milestone>
+      <milestone id="ms_script_drafted" name="Script Drafted" flowable:includeInStageOverview="false" flowable:milestoneVariable="Script Drafted">
+        <extensionElements>
+          <design:stencilid><![CDATA[Milestone]]></design:stencilid>
+          <design:statevisible><![CDATA[false]]></design:statevisible>
+        </extensionElements>
+      </milestone>
+      <humanTask id="task_review_production" name="Review Final Production" flowable:assignee="${ initiator }" flowable:formFieldValidation="false">
+        <extensionElements>
+          <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+          <design:stencilid><![CDATA[HumanTask]]></design:stencilid>
+          <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+        </extensionElements>
+      </humanTask>
+    </casePlanModel>
+  </case>
+  <cmmndi:CMMNDI>
+    <cmmndi:CMMNDiagram id="CMMNDiagram_productionCase">
+      <cmmndi:CMMNShape id="CMMNShape_onecaseplanmodel1" cmmnElementRef="onecaseplanmodel1">
+        <dc:Bounds height="1112.0" width="1541.0" x="271.0" y="120.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemstage_production" cmmnElementRef="planItemstage_production">
+        <dc:Bounds height="214.0000000000001" width="684.0" x="719.0" y="941.9999999999999"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_s_cast_prod_entryCriterion" cmmnElementRef="s_cast_prod_entryCriterion">
+        <dc:Bounds height="28.0" width="18.0" x="1017.0000000000001" y="927.9999999999999"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemtask_stitch" cmmnElementRef="planItemtask_stitch">
+        <dc:Bounds height="80.0" width="100.0" x="1078.0" y="1018.9999999999999"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemtask_generate_clips" cmmnElementRef="planItemtask_generate_clips">
+        <dc:Bounds height="80.0" width="100.0" x="836.0" y="1018.9999999999999"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemstage_cast" cmmnElementRef="planItemstage_cast">
+        <dc:Bounds height="280.0" width="180.0" x="386.00000000000006" y="569.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_EntryCriterion_5" cmmnElementRef="EntryCriterion_5">
+        <dc:Bounds height="28.0" width="18.0" x="457.50000013411045" y="555.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemtask_enhance_character" cmmnElementRef="planItemtask_enhance_character">
+        <dc:Bounds height="80.0" width="100.0" x="426.00000000000006" y="609.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemtask_add_character" cmmnElementRef="planItemtask_add_character">
+        <dc:Bounds height="80.0" width="100.0" x="426.00000000000006" y="729.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemstage_concept" cmmnElementRef="planItemstage_concept">
+        <dc:Bounds height="160.0" width="180.0" x="371.00000000000006" y="196.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemtask_plot" cmmnElementRef="planItemtask_plot">
+        <dc:Bounds height="80.0" width="100.0" x="411.00000000000006" y="236.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemstage_script" cmmnElementRef="planItemstage_script">
+        <dc:Bounds height="160.0" width="180.0" x="936.0" y="569.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_s_concept_script_entryCriterion" cmmnElementRef="s_concept_script_entryCriterion">
+        <dc:Bounds height="28.0" width="18.0" x="927.0" y="635.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemtask_script" cmmnElementRef="planItemtask_script">
+        <dc:Bounds height="80.0" width="100.0" x="976.0" y="609.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemms_plot_ready" cmmnElementRef="planItemms_plot_ready">
+        <dc:Bounds height="80.0" width="100.0" x="411.00000000000006" y="416.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_s_concept_plotms_entryCriterion" cmmnElementRef="s_concept_plotms_entryCriterion">
+        <dc:Bounds height="28.0" width="18.0" x="452.00000000000006" y="402.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemms_production_complete" cmmnElementRef="planItemms_production_complete">
+        <dc:Bounds height="80.0" width="100.0" x="1534.0" y="1009.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_s_review_ms_entryCriterion" cmmnElementRef="s_review_ms_entryCriterion">
+        <dc:Bounds height="28.0" width="18.0" x="1525.0" y="1035.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemms_cast_ready" cmmnElementRef="planItemms_cast_ready">
+        <dc:Bounds height="80.0" width="100.0" x="701.0" y="609.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_s_cast_ms_entryCriterion" cmmnElementRef="s_cast_ms_entryCriterion">
+        <dc:Bounds height="28.0" width="18.0" x="692.0" y="635.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemms_script_drafted" cmmnElementRef="planItemms_script_drafted">
+        <dc:Bounds height="80.0" width="100.0" x="976.0" y="787.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_s_script_ms_entryCriterion" cmmnElementRef="s_script_ms_entryCriterion">
+        <dc:Bounds height="28.0" width="18.0" x="1017.0" y="773.0"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_planItemtask_review_production" cmmnElementRef="planItemtask_review_production">
+        <dc:Bounds height="80.0" width="100.0" x="1534.0" y="803.9999999999999"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNShape id="CMMNShape_EntryCriterion_4" cmmnElementRef="EntryCriterion_4">
+        <dc:Bounds height="28.0" width="18.0" x="1575.0" y="869.9999999999999"></dc:Bounds>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNShape>
+      <cmmndi:CMMNEdge id="CMMNEdge_Connector_9" cmmnElementRef="planItemstage_cast" targetCMMNElementRef="s_cast_ms_entryCriterion">
+        <di:extension>
+          <flowable:docker type="source" x="179.99999999999994" y="140.0"></flowable:docker>
+          <flowable:docker type="target" x="0.0" y="14.0"></flowable:docker>
+        </di:extension>
+        <di:waypoint x="566.0" y="709.0"></di:waypoint>
+        <di:waypoint x="629.0" y="709.0"></di:waypoint>
+        <di:waypoint x="629.0" y="649.0"></di:waypoint>
+        <di:waypoint x="692.0" y="649.0"></di:waypoint>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNEdge>
+      <cmmndi:CMMNEdge id="CMMNEdge_Connector_10" cmmnElementRef="planItemms_cast_ready" targetCMMNElementRef="s_concept_script_entryCriterion">
+        <di:extension>
+          <flowable:docker type="source" x="100.0" y="40.0"></flowable:docker>
+          <flowable:docker type="target" x="0.0" y="14.0"></flowable:docker>
+        </di:extension>
+        <di:waypoint x="801.0" y="649.0"></di:waypoint>
+        <di:waypoint x="927.0" y="649.0"></di:waypoint>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNEdge>
+      <cmmndi:CMMNEdge id="CMMNEdge_Connector_8" cmmnElementRef="planItemms_plot_ready" targetCMMNElementRef="EntryCriterion_5">
+        <di:extension>
+          <flowable:docker type="source" x="50.0" y="80.0"></flowable:docker>
+          <flowable:docker type="target" x="9.0" y="0.0"></flowable:docker>
+        </di:extension>
+        <di:waypoint x="461.00000000000006" y="496.0"></di:waypoint>
+        <di:waypoint x="461.00000000000006" y="525.5"></di:waypoint>
+        <di:waypoint x="466.50000013411045" y="525.5"></di:waypoint>
+        <di:waypoint x="466.50000013411045" y="555.0"></di:waypoint>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNEdge>
+      <cmmndi:CMMNEdge id="CMMNEdge_Connector_7" cmmnElementRef="planItemstage_script" targetCMMNElementRef="s_script_ms_entryCriterion">
+        <di:extension>
+          <flowable:docker type="source" x="90.0" y="160.0"></flowable:docker>
+          <flowable:docker type="target" x="9.0" y="0.0"></flowable:docker>
+        </di:extension>
+        <di:waypoint x="1026.0" y="729.0"></di:waypoint>
+        <di:waypoint x="1026.0" y="773.0"></di:waypoint>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNEdge>
+      <cmmndi:CMMNEdge id="CMMNEdge_Connector_6" cmmnElementRef="planItemstage_concept" targetCMMNElementRef="s_concept_plotms_entryCriterion">
+        <di:extension>
+          <flowable:docker type="source" x="90.0" y="160.0"></flowable:docker>
+          <flowable:docker type="target" x="9.0" y="0.0"></flowable:docker>
+        </di:extension>
+        <di:waypoint x="461.00000000000006" y="356.0"></di:waypoint>
+        <di:waypoint x="461.00000000000006" y="402.0"></di:waypoint>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNEdge>
+      <cmmndi:CMMNEdge id="CMMNEdge_Connector_5" cmmnElementRef="planItemms_production_complete" targetCMMNElementRef="EntryCriterion_4">
+        <di:extension>
+          <flowable:docker type="source" x="50.0" y="0.0"></flowable:docker>
+          <flowable:docker type="target" x="9.0" y="28.0"></flowable:docker>
+        </di:extension>
+        <di:waypoint x="1584.0" y="1009.0"></di:waypoint>
+        <di:waypoint x="1584.0" y="897.9999999999999"></di:waypoint>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNEdge>
+      <cmmndi:CMMNEdge id="CMMNEdge_Connector_3" cmmnElementRef="planItemstage_production" targetCMMNElementRef="s_review_ms_entryCriterion">
+        <di:extension>
+          <flowable:docker type="source" x="684.0" y="107.00000000000011"></flowable:docker>
+          <flowable:docker type="target" x="0.0" y="14.0"></flowable:docker>
+        </di:extension>
+        <di:waypoint x="1403.0" y="1049.0"></di:waypoint>
+        <di:waypoint x="1525.0" y="1049.0"></di:waypoint>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNEdge>
+      <cmmndi:CMMNEdge id="CMMNEdge_Connector_1" cmmnElementRef="planItemms_script_drafted" targetCMMNElementRef="s_cast_prod_entryCriterion">
+        <di:extension>
+          <flowable:docker type="source" x="50.0" y="80.0"></flowable:docker>
+          <flowable:docker type="target" x="8.999999999999886" y="0.0"></flowable:docker>
+        </di:extension>
+        <di:waypoint x="1026.0" y="867.0"></di:waypoint>
+        <di:waypoint x="1026.0" y="927.9999999999999"></di:waypoint>
+        <cmmndi:CMMNLabel></cmmndi:CMMNLabel>
+      </cmmndi:CMMNEdge>
+    </cmmndi:CMMNDiagram>
+  </cmmndi:CMMNDI>
+</definitions>
