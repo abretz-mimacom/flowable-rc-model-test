@@ -52,6 +52,9 @@
         "key" : "production_script",
         "type" : "service"
       }, {
+        "key" : "test",
+        "type" : "form"
+      }, {
         "key" : "scriptSchema",
         "type" : "liquibase"
       }, {
